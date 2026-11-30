@@ -406,5 +406,15 @@
     "profile_ground_truth_release_id": "airfrans-native-profile-truth-v1",
     "profile_ground_truth_manifest_sha256": "a0d752e9d92fc7ad78cbfcf065c939a817d64a068cc8e83cc2a91d02c2aba805"
   },
-  "note": "AirfRANS submission; forces and profiles are derived from the predicted native fields."
+  "note": "AirfRANS submission; forces and profiles are derived from the predicted native fields.",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Emanuele Tamburini",
+    "approved_at": "2026-11-30",
+    "pull_request_url": "https://github.com/FluidsBench/fluidsbench-submission/pull/64",
+    "validation": {
+      "evidence_file": "maintainer-validation.json",
+      "evidence_sha256": "ae96754fb86fb99b9d79116631b1d27ec2a8e19fcc8dda4da5445b676fe866c5"
+    }
+  }
 }
