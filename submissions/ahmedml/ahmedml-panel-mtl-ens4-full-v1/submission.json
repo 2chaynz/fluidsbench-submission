@@ -618,5 +618,15 @@
     "role": "report_only",
     "weight": 0.0,
     "official_score_changed": false
+  },
+  "approval": {
+    "status": "approved",
+    "approved_by": "Neil Ashton",
+    "approved_at": "2026-12-01",
+    "pull_request_url": "https://github.com/FluidsBench/fluidsbench-submission/pull/70",
+    "validation": {
+      "evidence_file": "maintainer-validation.json",
+      "evidence_sha256": "43b71b04ba70607d06c41f2e1f2566864609f3355d2c496c6fa90d3d6fa83869"
+    }
   }
 }
