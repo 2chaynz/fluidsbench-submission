@@ -235,7 +235,7 @@
             "transolver-plus"
           ],
           "description": "Published CarBench checkpoints transolver_large.pth, transolver.pth and transolver_plus.pth. The released configurations train on the official training IDs and select the validation-best epoch on the official validation IDs (TransolverLarge 244, Transolver 191, Transolver++ 162). They initialise the submitter's fine-tuning; at inference they are read only for the architecture configuration, and all their weights are replaced.",
-          "upstream_reference": "https://arxiv.org/abs/2512.07847"
+          "upstream_reference": "https://www.nature.com/articles/s44172-026-00805-2"
         },
         {
           "id": "finetune-transolver-large",
