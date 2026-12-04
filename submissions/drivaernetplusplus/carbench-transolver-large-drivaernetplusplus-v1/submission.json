@@ -62,7 +62,7 @@
           "name": "surface_coordinates",
           "domain": "surface",
           "component_count": 3,
-          "description": "Native surface-point x/y/z in metres, normalized with training-set statistics.",
+          "description": "Native surface-point x/y/z in metres, passed to the model unnormalized.",
           "component_ids": [
             "transolver-large"
           ]
@@ -124,8 +124,7 @@
               "gradient_accumulation_steps": 1
             },
             "duration": {
-              "epochs": 244,
-              "description": "244 epochs run; the released checkpoint is the lowest validation-loss epoch (244)."
+              "description": "At least 260 and fewer than 270 epochs were run (periodic checkpoints every 10 epochs stop at 260 and early stopping ended the run); the released checkpoint is the lowest validation-loss epoch (244)."
             }
           },
           "run_count": 1,
@@ -139,15 +138,15 @@
             "measurement_basis": "estimated",
             "cost_scope": "final_training",
             "max_concurrent_device_count": 4,
-            "campaign_wall_time_hours": 5.1,
-            "aggregate_device_hours": 20.4,
-            "measurement_notes": "Reconstructed from the run's checkpoint timestamps (results/transolver_large, 2025-10-25): 71 s per epoch; the released best checkpoint (epoch 244) was written 5.1 h after start. Training continued for early-stopping patience after that, so total wall time was somewhat longer. Single run with PyTorch DataParallel (multi_gpu enabled) on a 4 x A100-SXM4-80GB machine; the visible device count was not recorded and is assumed to be all four. Aggregate GPU-hours are estimated because the device count was assumed; any recorded wall time remains submitter-reported.",
+            "campaign_wall_time_hours": 5.5,
+            "aggregate_device_hours": 22.0,
+            "measurement_notes": "Reconstructed from the run's checkpoint timestamps (results/transolver_large, 2025-10-25): about 71 s per epoch, start inferred at 14:22 from the epoch-10 checkpoint. The released best checkpoint (epoch 244) was written 5.1 h after start; the last periodic checkpoint (epoch 260) 5.4 h after start, and no epoch-270 checkpoint exists, so the run ended between 5.4 and 5.6 h. The 5.5 h campaign wall time is the midpoint of that window and includes the early-stopping tail. Single run with PyTorch DataParallel (multi_gpu enabled) on a 4 x A100-SXM4-80GB machine; the visible device count was not recorded and is assumed to be all four. Aggregate GPU-hours are estimated because the device count was assumed; any recorded wall time remains submitter-reported. Aggregate GPU-hours multiply the wall time by the assumed four devices.",
             "accelerator": {
               "type": "gpu",
               "vendor": "NVIDIA",
               "model": "A100-SXM4-80GB"
             },
-            "devices_per_job": 4
+            "devices_per_job": null
           }
         }
       ]
@@ -186,10 +185,10 @@
       "execution": {
         "precision": "fp32",
         "batch_size": 1,
-        "batch_unit": "case",
+        "batch_unit": "10,000-point patch (one forward pass)",
         "warmup_cases": 1,
         "software": "Python 3.10.20, PyTorch 2.4.0+cu121, CUDA 12.1, cuDNN 90100, PyVista 0.48.4, NumPy 1.26.4",
-        "notes": "FP32 weights and activations; PyTorch defaults (TF32 off for matmul, allowed for cuDNN convolutions). Inputs reside in host memory before the timer starts; no model-specific preprocessing is cached between designs. Peak device memory is torch.cuda.max_memory_allocated over the timed campaign."
+        "notes": "FP32 weights and activations; PyTorch defaults (TF32 off for matmul, allowed for cuDNN convolutions). Inputs reside in host memory before the timer starts; no model-specific preprocessing is cached between designs. Peak device memory is torch.cuda.max_memory_allocated over the timed campaign. Each design needs ceil(N/10,000) sequential patch passes (37-55 for official_test); campaign case_count is still 1,154 designs."
       },
       "campaign_runs": [
         {
@@ -224,9 +223,9 @@
   "split_sha256": "2a85162e323815fdc5e6d36e81eed8b981ba5dfbadfe4aad8dcf24cbe222b662",
   "evaluation": {
     "reference_version": "drivaernetplusplus-evaluator-v0.1-candidate",
-    "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-transolver-large-drivaernetplusplus-v1 --output work/carbench-transolver-large-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-transolver-large-drivaernetplusplus-v1/evaluation --config carbench-transolver-large-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-transolver-large-drivaernetplusplus-v1/discretization-cases.jsonl --output submissions/drivaernetplusplus/carbench-transolver-large-drivaernetplusplus-v1",
+    "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-transolver-large-drivaernetplusplus-v1 --output work/carbench-transolver-large-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-transolver-large-drivaernetplusplus-v1/evaluation --config carbench-transolver-large-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-transolver-large-drivaernetplusplus-v1/discretization-cases.jsonl --checkpoint carbench-transolver-large=CarBench/checkpoints/transolver_large.pth --output submissions/drivaernetplusplus/carbench-transolver-large-drivaernetplusplus-v1",
     "evidence_file": "evaluation-evidence.json",
-    "evidence_sha256": "49798cf3f56b0f334a4fe7d523b77ef39e117e27db794354b9243dceddc04181"
+    "evidence_sha256": "8c6e5502313d3b52f6b0153f34cba0970081d06a0980d43b3177449216a891d9"
   },
   "scoring_support": {
     "status": "official",
