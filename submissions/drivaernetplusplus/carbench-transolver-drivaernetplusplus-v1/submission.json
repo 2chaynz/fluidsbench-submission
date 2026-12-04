@@ -92,7 +92,7 @@
           "name": "surface_coordinates",
           "domain": "surface",
           "component_count": 3,
-          "description": "Native surface-point x/y/z in metres, normalized with training-set statistics."
+          "description": "Native surface-point x/y/z in metres, passed to the model unnormalized."
         },
         {
           "id": "surface-normals",
@@ -119,7 +119,7 @@
       ]
     },
     "data_handling": {
-      "normalization": "Pressure standardized with training-split mean -94.5 and standard deviation 117.25 m^2/s^2; coordinates normalized with training-split statistics.",
+      "normalization": "Pressure standardized with training-split mean -94.5 and standard deviation 117.25 m^2/s^2; coordinates are not normalized.",
       "preprocessing": "Per-point outward normals from VTK compute_normals with consistency and auto-orientation on the native surface; no remeshing.",
       "sampling": "Training: one fixed seeded 10,000-point subsample per design. Inference: ceil(N/10000) disjoint seeded random passes cover every native point once; the final pass is padded with already-predicted points for context and only new points are kept."
     },
@@ -174,7 +174,7 @@
               "vendor": "NVIDIA",
               "model": "A100-SXM4-80GB"
             },
-            "devices_per_job": 4
+            "devices_per_job": null
           }
         }
       ]
@@ -213,10 +213,10 @@
       "execution": {
         "precision": "fp32",
         "batch_size": 1,
-        "batch_unit": "case",
+        "batch_unit": "10,000-point patch (one forward pass)",
         "warmup_cases": 1,
         "software": "Python 3.10.20, PyTorch 2.4.0+cu121, CUDA 12.1, cuDNN 90100, PyVista 0.48.4, NumPy 1.26.4",
-        "notes": "FP32 weights and activations; PyTorch defaults (TF32 off for matmul, allowed for cuDNN convolutions). Inputs reside in host memory before the timer starts; no model-specific preprocessing is cached between designs. Peak device memory is torch.cuda.max_memory_allocated over the timed campaign."
+        "notes": "FP32 weights and activations; PyTorch defaults (TF32 off for matmul, allowed for cuDNN convolutions). Inputs reside in host memory before the timer starts; no model-specific preprocessing is cached between designs. Peak device memory is torch.cuda.max_memory_allocated over the timed campaign. Each design needs ceil(N/10,000) sequential patch passes (37-55 for official_test); campaign case_count is still 1,154 designs."
       },
       "campaign_runs": [
         {
@@ -251,9 +251,9 @@
   "split_sha256": "2a85162e323815fdc5e6d36e81eed8b981ba5dfbadfe4aad8dcf24cbe222b662",
   "evaluation": {
     "reference_version": "drivaernetplusplus-evaluator-v0.1-candidate",
-    "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-transolver-drivaernetplusplus-v1 --output work/carbench-transolver-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-transolver-drivaernetplusplus-v1/evaluation --config carbench-transolver-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-transolver-drivaernetplusplus-v1/discretization-cases.jsonl --output submissions/drivaernetplusplus/carbench-transolver-drivaernetplusplus-v1",
+    "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-transolver-drivaernetplusplus-v1 --output work/carbench-transolver-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-transolver-drivaernetplusplus-v1/evaluation --config carbench-transolver-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-transolver-drivaernetplusplus-v1/discretization-cases.jsonl --checkpoint carbench-transolver=CarBench/checkpoints/transolver.pth --output submissions/drivaernetplusplus/carbench-transolver-drivaernetplusplus-v1",
     "evidence_file": "evaluation-evidence.json",
-    "evidence_sha256": "e01389100094b123f5d70f1adea9815191747cac04d355e776a92ebd9222626a"
+    "evidence_sha256": "dc6c8738304085310378112b77643ac7876581a23cf204a8f5bf629c39833106"
   },
   "scoring_support": {
     "status": "official",
