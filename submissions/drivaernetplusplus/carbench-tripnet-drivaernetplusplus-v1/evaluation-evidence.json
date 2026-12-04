@@ -9,7 +9,7 @@
   "case_set_id": "official_test",
   "prediction_scope": "surface_only",
   "reference_version": "drivaernetplusplus-evaluator-v0.1-candidate",
-  "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-tripnet-drivaernetplusplus-v1 --output work/carbench-tripnet-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-tripnet-drivaernetplusplus-v1/evaluation --config carbench-tripnet-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-tripnet-drivaernetplusplus-v1/discretization-cases.jsonl --output submissions/drivaernetplusplus/carbench-tripnet-drivaernetplusplus-v1",
+  "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-tripnet-drivaernetplusplus-v1 --output work/carbench-tripnet-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-tripnet-drivaernetplusplus-v1/evaluation --config carbench-tripnet-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-tripnet-drivaernetplusplus-v1/discretization-cases.jsonl --checkpoint carbench-tripnet=CarBench/checkpoints/tripnet.pt --checkpoint carbench-tripnet-decoder=CarBench/checkpoints/tripnet_decoder.pt --output submissions/drivaernetplusplus/carbench-tripnet-drivaernetplusplus-v1",
   "generated_at": "2026-12-03T18:34:17Z",
   "status": "submitted_evaluation",
   "metric_values": {
@@ -24,7 +24,7 @@
   "profile_ground_truth_manifest_sha256": "3d3b0d7c8546925f6bace2113969eab62b0258edb5e4fdba99c0e65e29b02fdc",
   "scoring_support_release_id": "drivaernetplusplus-native-pressure-support-v1",
   "scoring_support_manifest_sha256": "924e171a3ec016cd246a81e4db58c190b112502f3f1e4f27965c1555a1f37ee3",
-  "discretization_sha256": "11f37fa82bf9a7d72e4dda48a2cbe5d5fb43df42695707104bc333329a7b8c53",
+  "discretization_sha256": "0d280ece1158fc05bb8b5af6c869769682474160c84f613b6c4da3f62bc448ad",
   "case_metrics_sha256": "094d637929dadd256ce92e899598fb46533a9ba3d7b6bb6d4a78ec20e48a44b8",
   "notes": "Participant attests that every submitted prediction value was produced by actual model inference for the declared checkpoint(s), not generated from DrivAerNet++ evaluation ground truth. The assembler verified the local checkpoint bytes against the methodology SHA-256 declarations."
 }

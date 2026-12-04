@@ -194,7 +194,7 @@
         "batch_unit": "case",
         "warmup_cases": 1,
         "software": "Python 3.10.20, PyTorch 2.4.0+cu121, CUDA 12.1, cuDNN 90100, PyVista 0.48.4, NumPy 1.26.4",
-        "notes": "FP32 weights and activations; PyTorch defaults (TF32 off for matmul, allowed for cuDNN convolutions). Inputs reside in host memory before the timer starts; no model-specific preprocessing is cached between designs. Peak device memory is torch.cuda.max_memory_allocated over the timed campaign."
+        "notes": "FP32 weights and activations; PyTorch defaults (TF32 off for matmul, allowed for cuDNN convolutions). Inputs reside in host memory before the timer starts; no model-specific preprocessing is cached between designs. Peak device memory is torch.cuda.max_memory_allocated over the timed campaign. One invocation is one design: one triplane fit, then pressure queries in 200,000-point chunks."
       },
       "campaign_runs": [
         {
@@ -233,9 +233,9 @@
   "split_sha256": "2a85162e323815fdc5e6d36e81eed8b981ba5dfbadfe4aad8dcf24cbe222b662",
   "evaluation": {
     "reference_version": "drivaernetplusplus-evaluator-v0.1-candidate",
-    "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-tripnet-drivaernetplusplus-v1 --output work/carbench-tripnet-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-tripnet-drivaernetplusplus-v1/evaluation --config carbench-tripnet-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-tripnet-drivaernetplusplus-v1/discretization-cases.jsonl --output submissions/drivaernetplusplus/carbench-tripnet-drivaernetplusplus-v1",
+    "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-tripnet-drivaernetplusplus-v1 --output work/carbench-tripnet-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-tripnet-drivaernetplusplus-v1/evaluation --config carbench-tripnet-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-tripnet-drivaernetplusplus-v1/discretization-cases.jsonl --checkpoint carbench-tripnet=CarBench/checkpoints/tripnet.pt --checkpoint carbench-tripnet-decoder=CarBench/checkpoints/tripnet_decoder.pt --output submissions/drivaernetplusplus/carbench-tripnet-drivaernetplusplus-v1",
     "evidence_file": "evaluation-evidence.json",
-    "evidence_sha256": "9d21b87c6bd6ee4ed437f1b0631af979e868e50da8813bbf6057d48872fb382a"
+    "evidence_sha256": "ab4b4802e9d73fad9462295911a5301206b609a87f391c86bde0b1ac5f5dc79c"
   },
   "scoring_support": {
     "status": "official",
@@ -246,7 +246,7 @@
   "spatial_discretization": {
     "format": "fluidsbench-discretization-v1",
     "file": "discretization.json",
-    "sha256": "11f37fa82bf9a7d72e4dda48a2cbe5d5fb43df42695707104bc333329a7b8c53"
+    "sha256": "0d280ece1158fc05bb8b5af6c869769682474160c84f613b6c4da3f62bc448ad"
   },
   "case_metrics": {
     "format": "fluidsbench-case-metrics-v1",

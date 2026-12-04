@@ -71,7 +71,7 @@
     "surface_input": {
       "used": true,
       "case_record_id": "surface-native-input",
-      "representation": "native surface geometry (for the triplane fit) and every native point as a query",
+      "representation": "native triangulated surface (faces build the ray-casting scene for the triplane occupancy fit) and every native point as a connectivity-free pressure query",
       "entity_counts": [
         {
           "entity": "points",
@@ -112,7 +112,7 @@
       "domain": {
         "kind": "full_dataset_domain"
       },
-      "connectivity": "none"
+      "connectivity": "native"
     },
     "volume_input": {
       "used": false
@@ -167,10 +167,8 @@
           "connectivity": "none"
         },
         "queries_per_forward_pass": {
-          "kind": "per_case",
-          "minimum": 362900,
-          "median": 444954.5,
-          "maximum": 547646
+          "kind": "fixed",
+          "value": 200000
         }
       }
     ],
@@ -195,5 +193,5 @@
     "sha256": "b811805a0647e2eedcb4a322fa005328f4963fa8578da119430f3ae209153874",
     "case_count": 1154
   },
-  "notes": "Every native point is a direct model query exactly once; predictions are written in native PointData order with no interpolation."
+  "notes": "Every native point is a direct model query exactly once; predictions are written in native PointData order with no interpolation. Geometry fitting uses the native triangle connectivity; the pressure head queries points only, in passes of 200,000 points, with a smaller final pass of N mod 200,000 points per design."
 }
