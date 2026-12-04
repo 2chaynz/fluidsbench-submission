@@ -61,7 +61,7 @@
           "name": "surface_coordinates",
           "domain": "surface",
           "component_count": 3,
-          "description": "Native surface-point x/y/z in metres, normalized with training-set statistics.",
+          "description": "Native surface-point x/y/z in metres, passed to the model unnormalized.",
           "component_ids": [
             "pointmae"
           ]
@@ -136,7 +136,7 @@
               "vendor": "NVIDIA",
               "model": "A100-SXM4-80GB"
             },
-            "devices_per_job": 4
+            "devices_per_job": null
           }
         }
       ]
@@ -175,10 +175,10 @@
       "execution": {
         "precision": "fp32",
         "batch_size": 1,
-        "batch_unit": "case",
+        "batch_unit": "10,000-point patch (one forward pass)",
         "warmup_cases": 1,
         "software": "Python 3.10.20, PyTorch 2.4.0+cu121, CUDA 12.1, cuDNN 90100, PyVista 0.48.4, NumPy 1.26.4",
-        "notes": "FP32 weights and activations; PyTorch defaults (TF32 off for matmul, allowed for cuDNN convolutions). Inputs reside in host memory before the timer starts; no model-specific preprocessing is cached between designs. Peak device memory is torch.cuda.max_memory_allocated over the timed campaign."
+        "notes": "FP32 weights and activations; PyTorch defaults (TF32 off for matmul, allowed for cuDNN convolutions). Inputs reside in host memory before the timer starts; no model-specific preprocessing is cached between designs. Peak device memory is torch.cuda.max_memory_allocated over the timed campaign. Each design needs ceil(N/10,000) sequential patch passes (37-55 for official_test); campaign case_count is still 1,154 designs."
       },
       "campaign_runs": [
         {
@@ -213,9 +213,9 @@
   "split_sha256": "2a85162e323815fdc5e6d36e81eed8b981ba5dfbadfe4aad8dcf24cbe222b662",
   "evaluation": {
     "reference_version": "drivaernetplusplus-evaluator-v0.1-candidate",
-    "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-pointmae-drivaernetplusplus-v1 --output work/carbench-pointmae-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-pointmae-drivaernetplusplus-v1/evaluation --config carbench-pointmae-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-pointmae-drivaernetplusplus-v1/discretization-cases.jsonl --output submissions/drivaernetplusplus/carbench-pointmae-drivaernetplusplus-v1",
+    "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-pointmae-drivaernetplusplus-v1 --output work/carbench-pointmae-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-pointmae-drivaernetplusplus-v1/evaluation --config carbench-pointmae-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-pointmae-drivaernetplusplus-v1/discretization-cases.jsonl --checkpoint carbench-pointmae=CarBench/checkpoints/pointmae.pth --output submissions/drivaernetplusplus/carbench-pointmae-drivaernetplusplus-v1",
     "evidence_file": "evaluation-evidence.json",
-    "evidence_sha256": "d44371a4b38f4b273a3a8397d1c332afa51854795a514f32ea609bb309aae0f0"
+    "evidence_sha256": "3ab17b037b15ff609972b8fcc1d13e45a08a65b708a1db3347db10d4cde8262a"
   },
   "scoring_support": {
     "status": "official",

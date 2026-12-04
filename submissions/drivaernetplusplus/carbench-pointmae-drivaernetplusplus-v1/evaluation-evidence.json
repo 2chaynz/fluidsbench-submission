@@ -9,7 +9,7 @@
   "case_set_id": "official_test",
   "prediction_scope": "surface_only",
   "reference_version": "drivaernetplusplus-evaluator-v0.1-candidate",
-  "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-pointmae-drivaernetplusplus-v1 --output work/carbench-pointmae-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-pointmae-drivaernetplusplus-v1/evaluation --config carbench-pointmae-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-pointmae-drivaernetplusplus-v1/discretization-cases.jsonl --output submissions/drivaernetplusplus/carbench-pointmae-drivaernetplusplus-v1",
+  "command": "python scripts/drivaernetplusplus.py evaluate-entry carbench-pointmae-drivaernetplusplus-v1 --output work/carbench-pointmae-drivaernetplusplus-v1 --support-root support/drivaernetplusplus --resume --workers 48 && python scripts/drivaernetplusplus.py package --evaluation-root work/carbench-pointmae-drivaernetplusplus-v1/evaluation --config carbench-pointmae-drivaernetplusplus-v1/package-config.json --discretization-cases carbench-pointmae-drivaernetplusplus-v1/discretization-cases.jsonl --checkpoint carbench-pointmae=CarBench/checkpoints/pointmae.pth --output submissions/drivaernetplusplus/carbench-pointmae-drivaernetplusplus-v1",
   "generated_at": "2026-12-03T18:34:16Z",
   "status": "submitted_evaluation",
   "metric_values": {
