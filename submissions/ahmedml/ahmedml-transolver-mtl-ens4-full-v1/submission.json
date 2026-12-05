@@ -738,5 +738,15 @@
       },
       "license_spdx": "CC-BY-4.0"
     }
-  ]
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Neil Ashton",
+    "approved_at": "2026-12-05",
+    "pull_request_url": "https://github.com/FluidsBench/fluidsbench-submission/pull/319",
+    "validation": {
+      "evidence_file": "maintainer-validation.json",
+      "evidence_sha256": "6b143cefca7527037f1fc55527e4964f3c77752c6854bdb079a5aae3025a113b"
+    }
+  }
 }
