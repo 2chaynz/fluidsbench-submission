@@ -1,6 +1,6 @@
 {
   "schema_version": "0.6.0",
-  "generated_at": "2026-12-04T23:06:10Z",
+  "generated_at": "2026-12-05T00:39:17Z",
   "ranking_contract": {
     "version": "1.0",
     "scope": [
@@ -21,7 +21,7 @@
   "data_release": {
     "id": "fluidsbench-2026-unreleased",
     "status": "unreleased",
-    "generated_at": "2026-12-04T23:06:10Z",
+    "generated_at": "2026-12-05T00:39:17Z",
     "source_repository": "https://github.com/FluidsBench/fluidsbench-submission",
     "source_ref": "main",
     "source_commit": null,
@@ -58,7 +58,7 @@
     "revision_history": {
       "schema_version": "1.0",
       "file": "leaderboard/revisions.json",
-      "sha256": "dcebf14d30e242290ee4006ab660d17734c2c731335e43e9cdb84418e3021747",
+      "sha256": "490db552e6987cd3967dbc10088c91bb023d214338e30287d6082ac38b273b90",
       "record_count": 0,
       "series_count": 0
     },
